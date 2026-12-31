@@ -357,7 +357,7 @@ for(const n in X){FN[n]=X[n][0];SPL[n]=X[n][1]}FN.CV=FN.PT;SPL.CV=PX;FN.CU=FN.AR
 const WX=mk0([['MTH','Matterhorn HC','#c81e2b','#ffffff',76,'CH'],['EDW','Edelweiss HC','#2f7d4f','#ffffff',74,'AT'],['MRV','Morávia HC','#1f4e9e','#ffffff',73,'CZ'],['SUM','Šumadija RK','#7a1f3d','#ffffff',75,'RS'],['SRP','Šar Planina RK','#d9291c','#ffd21f',76,'MK'],['EGU','Egeu HC','#0f6ab4','#ffffff',72,'GR'],['ARD','Ardenas HB','#1c1c1c','#ffcf1a',73,'BE'],['KRP','Karpatia HC','#1b5fa8','#ffffff',72,'SK']]);
 const lum=c=>{const n=parseInt(c.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11},ink=c=>lum(c)>140?'#111':'#fff';
 const kitc=(a,b)=>{const g=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),far=(x,y)=>Math.hypot(...g(x).map((v,i)=>v-g(y)[i]))>150;let A=T[a].c1,B=T[b].c1;if(!far(A,B))B=T[b].alt||T[b].c2;if(!far(A,B))B=lum(A)>128?'#1b1b20':'#ffffff';return[A,B]};
-const SH=['M20 2 36 7v17q0 14-16 20Q4 38 4 24V7z','M20 2a21 21 0 1 0 .1 0z','M5 4h30v22L20 44 5 26z','M20 2 37 13v19L20 44 3 32V13z'];
+const SH=['M20 2 36 7v17q0 14-16 20Q4 38 4 24V7z','M20 4a19 19 0 1 0 .1 0z','M5 4h30v22L20 44 5 26z','M20 2 37 13v19L20 44 3 32V13z'];
 const EM={BER:'M9 14l6 6.500 5-10 5 10 6-6.500-2 14.500H11zM11 31h18v3.500H11z',BEL:'M17 10h6v8h8v6h-8v11h-6V24H9v-6h8z',AGC:'M20 8q9.500 12 9.500 17.500a9.500 9.500 0 0 1-19 0Q10.500 20 20 8z',POV:'M19 9v18H9zM22 13l8 14h-8zM8 29.500h24l-4 6H12z',CAR:'M20 9a9 9 0 0 1 8 13.500 7 7 0 0 1-6 3.500v6h4v2H14v-2h4v-6a7 7 0 0 1-6-3.500A9 9 0 0 1 20 9z',AVA:'M8 12h7l8 9.500-8 9.500H8l8-9.500zM19 12h6l8 9.500-8 9.500h-6l8-9.500z',TIR:'M10 12h20v6h-7v14h-6V18h-7z',CAP:'M20 12l3 7h7l-5.500 4.500 2 7.500-6.500-4.500-6.500 4.500 2-7.500L10 19h7z',INV:'M12 30V19l4-4 4 4 4-4 4 4v11z',ENC:'M20 11l9 10-9 10-9-10z',MIN:'M11 30V14h4v4h3v-4h4v4h3v-4h4v16z',ILH:'M9 17q5.500-5 11 0t11 0v4q-5.500 5-11 0t-11 0zM9 25q5.500-5 11 0t11 0v4q-5.500 5-11 0t-11 0z',CAS:'M10 31V17l5-5 5 5 5-5 5 5v14h-7v-6h-6v6z',SER:'M7 30l9-15 5 7 3-4 9 12z',RIA:'M10 25h20l-4 6H14zM19 11v12h-7zM21 13v10h7z',MED:'M20 11a9.500 9.500 0 1 0 .1 0zM20 16a4.500 4.500 0 1 1-.1 0z',NHF:'M18 10h4v5h5v4h-5v8q5 0 6-5h3q0 9-11 10-11-1-11-10h3q1 5 6 5v-8h-5v-4h5z',LUT:'M20 10l3 9 8 11H9l8-11z',ELB:'M10 12h20v5H10zM10 20h20v4H10zM10 27h20v4H10z',DAN:'M20 11q9 9 9 14a9 9 0 0 1-18 0q0-5 9-14z',VIS:'M9 16l11-5 11 5-11 5zM12 21l8 4 8-4v7l-8 4-8-4z',JUT:'M10 14l10 7 10-7v5l-10 7-10-7zM10 22l10 7 10-7v4l-10 7-10-7z',ADR:'M20 10l10 21H10z'};
 const BOLA=(x,y,r,a,b)=>{const P=(k,q)=>{const t=(k*72-90)*Math.PI/180;return`${(x+Math.cos(t)*r*q).toFixed(2)} ${(y+Math.sin(t)*r*q).toFixed(2)}`},K=[0,1,2,3,4];return`<circle cx="${x}" cy="${y}" r="${r}" fill="${a}"/><path fill="${b}" d="M${K.map(k=>P(k,.42)).join('L')}z"/><path fill="none" stroke="${b}" stroke-width="${r*.12}" d="${K.map(k=>`M${P(k,.4)}L${P(k,.74)}`).join('')}"/><path fill="${b}" d="${K.map(k=>`M${P(k,.7)}L${P(k-.36,.97)}L${P(k+.36,.97)}z`).join('')}"/>`};let eN=0;
 // símbolos próprios do jogo, sem ligação aos emblemas oficiais dos clubes
@@ -394,7 +394,7 @@ const GAP=[20,18,16,14,12,9,7,5,3,2],maxGap=p=>{const a=ag(p);return a<=18?22:a>
 const KEEP={21:.92,22:.87,23:.8,24:.7,25:.58,26:.42,27:.25}; // parte da margem que sobrevive a cada aniversário
 const agePot=p=>{const o=ov(p),g=Math.max(0,p.pot-o)*(ag(p)<=20?.96:ag(p)>=28?0:KEEP[ag(p)]);p.pot=Math.round(o+Math.min(g,maxGap(p)))};
 const VA=[1.95,1.9,1.82,1.73,1.63,1.53,1.43,1.32,1.2,1.08,.94,.8,.66,.52,.4,.29,.2,.13],vAge=p=>VA[cl((p.pos?p.age:p.age-2)-18,0,VA.length-1)];
-const val=p=>{const o=ov(p),w=wageOf(o);return Math.max(2,(2.5*w*vAge(p)+Math.max(0,p.pot-o)*w*.14)*(p.ct<=G.y+1?.65:1))};
+const vx65=(p,o)=>{const w=wageOf(o),c=!(ON||NTS?.lig),m=Math.max(0,p.pot-o);return Math.max(2,(2.5*w*vAge(p)+m*w*(c?.2:.14))*(p.ct<=G.y+1?c?Math.min(.86,.7+m*.015):.65:1))},val=p=>vx65(p,ov(p));
 const stars=o=>{const n=cl(Math.round((o-55)/7.5),1,5);return'★'.repeat(n)+'☆'.repeat(5-n)};
 let G=null,uid=1;
 function mkP(c,pos,t,age,o={}){
@@ -562,7 +562,7 @@ function newGame(me){
 }
 const euM=()=>{const c=euMy();if(!c)return;const n=euN(c),d=mdia(DAY[CAL.indexOf('E')]);if(c.g){const i=c.g.findIndex(g=>g.includes(G.me)),l=c.g[i].filter(x=>x!==G.me).map(x=>`${T[x].name} (${NN[T[x].nat]})`);return mail(`Vamos jogar a ${n}`,`Estamos no grupo ${'ABCDEF'[i]}, com ${l[0]}, ${l[1]} e ${l[2]}. São seis jogos, em casa e fora. O primeiro é a ${d}. Passam os dois primeiros e os quatro melhores terceiros.`)}const f=c.pr.find(f=>f.includes(G.me)),o=f[0]===G.me?f[1]:f[0];mail(`Vamos jogar a ${n}`,`Começamos nos quartos de final contra ${ar('o',o)}, ${f[0]===G.me?'em casa':'fora'}, a ${d}. É tudo decidido num só jogo.`)};
 function welcome(){
-  G.inbox=[];G.exp=[...CLUBS].sort((a,b)=>T[b].str-T[a].str).indexOf(G.me)+1;G.wcap=Math.round(Math.max(sum(squad(G.me),p=>p.w)*1.12,club().sp*1.12));G.tb=tbSet();
+  G.inbox=[];G.exp=[...CLUBS].sort((a,b)=>T[b].str-T[a].str).indexOf(G.me)+1;G.wcap=Math.round(Math.max(sum(squad(G.me),p=>p.w)*1.12,club().sp*1.12));G.wr=0;G.tb=tbSet();
   mail('Bem-vindo ao '+T[G.me].name,`A direção conta contigo. O objetivo desta época é ${goal()}. Dos ${eur(club().cash)} em caixa, podes gastar ${eur(tbA())} em transferências. Para salários tens ${eur(G.wcap)} por época, e ${eur(wUse())} já estão ocupados.`);
   nv64();if(G.s<PRE&&G.pre)mail('Programa da pré-época',preTxt());
   mail('Conselho do adjunto','Já trato da equipa, da tática, dos treinos e do dia a dia. Em Clube, Adjunto, decides o que fica comigo e o que fica contigo. Carrega em Avançar dia para passar um dia de cada vez, ou em Até ao próximo jogo. Em dia de jogo, podes acompanhá-lo em direto ou ver só o resultado.');
@@ -721,7 +721,7 @@ function careT(){for(const p of Object.values(G.p))if(p.inj&&p.c!=='YTH'){p.inj-
 // um dia de trabalho: treino, recuperação, lesões, contas à segunda, olheiros e mercado
 function dayTick(){
   const wd=G.d%7,W=seasW(),wf=NS>34&&G.s>=PRE?.85:1,tr=G.trn,fc=club().fac;
-  if(!wd){G.neg={};G.deal={};money(club().sp/W,'Patrocínios');money(-wUse()/W,'Salários');money(-sum(Object.values(fc))*.9*33/W,'Manutenção das estruturas')}
+  if(!wd){G.neg={};G.deal={};money(club().sp/W,'Patrocínios');money(-wUse()/W,'Salários');if(G.wr)G.wr-=G.wr/Math.max(1,W-Math.floor(G.d/7));money(-sum(Object.values(fc))*.9*33/W,'Manutenção das estruturas')}
   if(!wd)expire();rumT();assist(!wd);
   const sq=squad(G.me),after=G.lm!=null&&G.lm===G.d-1,eve=DAY[G.s]===G.d+1&&!!myFix(),id=todayS(G.d),x=SES[id],ld=x?x[3]*(eve&&x[3]>0?.5:1):-1,I=tr.i,grp=GRP[tr.f];
   G.coh=cl(G.coh+((tr.f==='tat'?1:-.7)/7+(x?x[4]*.35:0))*wf,0,100);G.fis=cl((G.fis??50)+((-(G.s<PRE?0:2.6)+(tr.f==='fis'?2.6:tr.f==='eq'?1:0))/7+(x?x[5]*[.5,.7,.88][I]:0))*wf,5,100);if(x)G.prep=Math.min(1.5,(G.prep||0)+x[6]);
@@ -775,7 +775,7 @@ function finishStep(my){
   G.mail=G.inbox.filter(m=>!m.rd).length;persist();
 }
 /* orçamentos: a direção reserva parte da caixa para transferências; os salários têm um limite por época. Pode passar-se verba de um lado para o outro. */
-const wUse=()=>Math.round(sum(squad(G.me),p=>p.w*(p.lo?p.lo.sh:1))+sum(lent(),p=>p.w*(1-p.lo.sh))),wFree=()=>Math.max(0,Math.floor(G.wcap-wUse())),tbA=()=>Math.max(0,Math.floor(Math.min(G.tb??0,club().cash))),tbPc=()=>.5+G.conf/250,tbSet=()=>Math.max(0,Math.round(club().cash*tbPc()));
+const wUse=()=>Math.round(sum(squad(G.me),p=>p.w*(p.lo?p.lo.sh:1))+sum(lent(),p=>p.w*(1-p.lo.sh))),wFree=()=>Math.max(0,Math.floor(G.wcap-wUse())),tbA=()=>Math.max(0,Math.floor(Math.min(G.tb??0,club().cash-Math.max(0,G.wr||0)))),tbPc=()=>.5+G.conf/250,tbSet=()=>Math.max(0,Math.round(club().cash*tbPc()));
 const TBK={Compras:1,'Prémios de assinatura':1,Vendas:.75,'Percentagens de venda':.75,'Percentagens recebidas':.75,'Prémios de vendas':.75};
 function money(k,t){club().cash+=k;if(TBK[t])G.tb=Math.max(0,(G.tb||0)+k*TBK[t]);G.fin.push({t,k:Math.round(k*10)/10,s:G.s})}
 const dem=p=>{const o=ov(p);return Math.round(wageOf(o)*(p.c===G.me?1.05+(p.mor<45?.15:0):1.1+Math.max(0,o-T[G.me].str)*.05)*(p.age>32?.88:1))};
@@ -1642,7 +1642,8 @@ act.svd=i=>{const o=game(+i);open(`<h2>Apagar este jogo?</h2><p>Perdes a carreir
 act.svx=i=>{i=+i;wr(i,JSON.stringify({v:0,at:Date.now()}));push(i);syJa(1e3);if(i===C){G=null;clubs();S={tab:'ini'};render()}act.saves()};
 const next3=()=>{const o=[];for(let s=G.s;s<NS&&o.length<4;s++){const f=myFix(s);if(f)o.push([s,f])}return o};
 const oppo=f=>f[0]===G.me?f[1]:f[0];
-const VER='6.4',NOVS=[
+const VER='6.5',NOVS=[
+['6.5',['O marcador do jogo mostra a sigla certa de cada clube, e os emblemas redondos já não aparecem cortados.','O adjunto fala menos vezes durante o jogo e já não manda desfazer o que acabou de sugerir.','O valor dos jogadores dá mais peso à idade e ao potencial: com o mesmo nível e na mesma posição, um jovem com margem para crescer vale mais do que um veterano.','Em Clube, Contas, escolhes de onde sai o dinheiro e para onde vai: reserva, transferências ou salários. Sai só de um lado.']],
 ['6.4',['A direção passa a propor um plano para três épocas. Escolhes entre um projeto ambicioso, um equilibrado e um de formação, cada um com metas e prémios. Quando cumpres a meta principal, a seguinte é mais difícil.','A subida na Proligue é como na realidade: o primeiro sobe e do 2.º ao 9.º joga-se um play-off de três rondas a duas mãos.']],
 ['6.3',['Já podes treinar em França: a Starligue de 2026/27 tem os 16 clubes e os plantéis reais, com 30 jornadas, play-offs do título com final em campo neutro, Taça, Europa e Proligue.','A força dos clubes foi acertada com 422 jogos reais das provas europeias das duas últimas épocas, para as ligas ficarem bem comparadas entre si.','Os convites no fim da época podem vir de Portugal, da Alemanha ou de França.','Toma Gadža voltou ao Hamburg.']],
 ['6.2',['Já podes treinar na Alemanha: a Bundesliga de 2026/27 tem os 18 clubes e os plantéis reais, com 34 jornadas, Taça, Europa e 2.ª Bundesliga. Escolhe Alemanha ao começar um jogo.','No fim da época também chegam convites de clubes do outro país. Podes passar de Portugal para a Alemanha e voltar.','Os níveis dos jogadores da Bundesliga vêm desta época: notas, golos, assistências e jogos feitos, comparados com os da mesma posição.','Hannover e Bergischer HC também têm agora os jogadores reais.']],
@@ -1784,6 +1785,29 @@ const nT63=(k,f)=>{const t=G.ply;if(!t||!f)return'Play-offs';if(qS(f[0]))return`
    const d=(t,x)=>x?`<details style="margin:14px 0"><summary style="cursor:pointer;padding:8px 0"><b>${t}</b></summary>${x}</details>`:'';return(G.dv===2?Q+d('Ver os play-offs da Starligue',A):A+d('Ver o play-off de subida da Proligue',Q))+'<h3>Fase regular</h3>'};
 // o que falta fazer na segunda mão
 const a63=f=>{const x=xT63(...f);if(!x.sh||x.neu)return'';const i=f[0]===G.me?0:1,d=x.ag[i]-x.ag[1-i];return`<br>${d?`${d>0?'Ganhámos':'Perdemos'} a primeira mão por ${Math.max(...x.ag)}-${Math.min(...x.ag)}. ${d>0?(d>1?`Podemos perder por ${d-1===1?'um golo':d-1+' golos'}`:'Um empate chega'):`Temos de vencer por ${-d+1} golos`}.`:`A primeira mão acabou empatada a ${x.ag[0]}. Quem vencer passa.`} Se der empate no total, há 7 metros.`};
+// siglas do marcador: os códigos internos dos clubes não são os que se mostram
+const SG65={CAP:'SCP',INV:'FCP',ENC:'SLB',MIN:'ABC',ILH:'MAR',AGC:'AAS',BER:'VSC',MED:'BAR',NHF:'SCM',LUT:'PSG',ELB:'FUC',DAN:'VES',VIS:'KIE',JUT:'AAL',ADR:'ZAG',CBR:'GRA',MES:'BID',RGA:'LOG',CAN:'TOR',SAN:'PGE',RHE:'MEL',ALP:'FLE',OST:'THW',SWH:'GUM',LOW:'BHC',ELS:'HAN',RHO:'NAN',ARM:'MON',RIV:'LIM',ALN:'CHA',ORE:'AAR',SJA:'GOG',FJO:'KOL',NKP:'ELV',GOT:'KRI',VAT:'SAV',REY:'VAL',TIS:'SZE',BAL:'TAT',BLT:'PLO',TAT:'GDA',DAL:'NEX',SLA:'SES',TRI:'CEL',CRP:'DIN',ZEE:'LIO',NIL:'AHL',ALX:'ZAM',PAU:'TAU',PLA:'VBA',MTH:'KAD',EDW:'HAR',MRV:'KAR',SUM:'PAR',SRP:'VAR',EGU:'AEK',ARD:'BOC',KRP:'PRE',BSC:'BES',VLS:'VFL',HMW:'ASV',SRN:'SAR'},
+ sg65=c=>{const t=T[c];return t.sg||(NTS?.lig&&!NTS.rl?0:SG65[t.id])||t.id};
+/* ---------- passar verba na carreira ----------
+   Há três partes: reserva, transferências e salários. O dinheiro sai só de onde se tira e entra só onde se põe.
+   Os salários pagam-se da caixa ao longo da época, por isso o que lhes é dado fica cativo em G.wr e vai sendo gasto semana a semana. */
+const cx65=()=>club().cash,ro65=()=>Math.max(0,Math.floor(cx65()-tbA()-(G.wr||0))),mi65=()=>Math.round(cx65()*.1),
+ BP65={r:'Reserva',t:'Transferências',s:'Salários'},
+ di65=k=>k==='r'?Math.max(0,ro65()-mi65()):k==='t'?tbA():wFree(),
+ // para transferências só pode entrar o que existe mesmo em caixa
+ mx65=(a,b)=>Math.max(0,Math.min(di65(a),a==='s'&&b==='t'?Math.floor(cx65()-tbA()-Math.max(0,G.wr||0)):1e9));
+let BA65='r',BB65='t';
+act.bdf=k=>{if(k===BB65)BB65=BA65;BA65=k;render(1)};act.bdt=k=>{if(k===BA65)BA65=BB65;BB65=k;render(1)};
+function pa65(a,b,v){if(a===b||!(v>0)||mx65(a,b)<v)return false;if(a==='t')G.tb=tbA()-v;if(b==='t')G.tb=tbA()+v;if(a==='s'){G.wcap-=v;G.wr=(G.wr||0)-v}if(b==='s'){G.wcap+=v;G.wr=(G.wr||0)+v}return true}
+act.bdm=v=>{v=+v;if(!pa65(BA65,BB65,v))return toast('Não há verba que chegue');persist();render(1);toast(`${eur(v)} passados para ${BP65[BB65].toLowerCase()}`)};
+const pv65=()=>{const o=Object.entries(BP65),m=mx65(BA65,BB65);return`<h3>Passar verba</h3><p><small>O dinheiro sai só de um lado e entra só no outro. Na reserva têm de ficar pelo menos ${eur(mi65())}. No verão, a direção volta a definir tudo.</small></p>
+  <p style="margin:8px 0 0"><b>De</b></p>${seg('bdf',BA65,o)}<p style="margin:0"><b>Para</b></p>${seg('bdt',BB65,o)}
+  <div class="row">${[10,25,50,100].map(x=>B('bdm:'+x,`${x} mil €`).replace('<button',`<button ${m<x?'disabled':''}`)).join('')}</div><p style="margin-top:8px"><small>${m>=1?`Podes passar até ${eur(m)}.`:'De momento não há nada para passar daqui.'}</small></p>`};
+/* ---------- adjunto sem contradições ----------
+   Guarda quando cada parte da tática mudou e o que estava antes. Depois de uma mudança espera que ela faça efeito, e não manda voltar atrás logo a seguir. */
+const AK65=['def','foco','tempo','ment','mc','g7'];
+function me65(M,me){const t=M.S[me].tac,h=M.ah??={},z=M.at65;if(z)for(const k of AK65)if(String(t[k])!==z[k])h[k]={t:M.t,v:z[k]};M.at65=Object.fromEntries(AK65.map(k=>[k,String(t[k])]));return h}
+const ok65=(M,h,x)=>{const q=h[x.k];if(!q)return true;const d=M.t-q.t;return x.k==='g7'?d>=240:d>=720&&(d>=1500||String(x.v)!==q.v)};
 /* ---------- plano da direção ----------
    De três em três épocas a direção propõe três caminhos e o treinador escolhe um. Cada um tem uma meta principal e duas mais pequenas.
    A meta principal sobe um degrau quando já foi cumprida neste clube: G.vh guarda o degrau mais alto por clube. */
@@ -1952,16 +1976,12 @@ function mList(){const M=mk_(),[a0,a1]=M.age.split('-').map(Number),q=pln(S.mq||
   return`<p><small>${l.length} ${l.length===1?'jogador':'jogadores'} com estes filtros.</small></p><div class="l2">${l.slice(0,n).map(({p,v})=>pli(p,[lv(p),p.c?(kl(p)===2?'':'cerca de ')+eur(v):'Livre'],2)).join('')||'<p>Ninguém com estes filtros.</p>'}</div>${l.length>n?B('mmore','Mostrar mais','full'):''}`}
 act.mmore=()=>{S.mn=(S.mn||(wide()?60:30))+60;$('ml').innerHTML=mList()};
 document.addEventListener('input',e=>{if(e.target.id==='mq'){S.mq=e.target.value;S.mn=0;$('ml').innerHTML=mList()}});
-const budH=()=>{const c=club(),u=wUse(),pc=cl(u/Math.max(1,G.wcap)*100,0,100),t=tbA(),w=wFree(),ro=Math.max(0,c.cash-t);
+const budH=()=>{const c=club(),u=wUse(),pc=cl(u/Math.max(1,G.wcap)*100,0,100),t=tbA(),w=wFree(),ro=ro65();
   return`<div class="big"><div><small>Caixa</small><b>${eur(c.cash)}</b></div><div><small>Reserva do clube</small><b>${eur(ro)}</b></div><div><small>Patrocínios por ano</small><b>${eur(c.sp)}</b></div></div>
   <div class="two" style="margin-top:10px"><div class="card"><small>Transferências</small><h3>${eur(t)}</h3><p><small>Para comprar jogadores e pagar prémios de assinatura. Fica aqui 75% de cada venda.</small></p></div><div class="card"><small>Salários por época</small><h3>${eur(w)} livres</h3><div class="bar" style="margin:4px 0 8px"><i class="${pc>97?'low':''}" style="width:${pc}%"></i></div><p><small>${eur(u)} ocupados, de um limite de ${eur(G.wcap)}.</small></p></div></div>
-  <h3>Passar verba</h3><p><small>Cada mil euros de transferências dão mil euros de salários por época, e ao contrário. No verão, a direção volta a definir os dois.</small></p>
-  <p style="margin:8px 0 6px"><b>Para salários</b></p><div class="row">${[10,25,50].map(x=>B('bw:'+x,`+${x} mil €`).replace('<button',`<button ${t<x?'disabled':''}`)).join('')}</div>
-  <p style="margin:12px 0 6px"><b>Para transferências</b></p><div class="row">${[10,25,50].map(x=>B('bt:'+x,`+${x} mil €`).replace('<button',`<button ${w<x||ro<x?'disabled':''}`)).join('')}</div>${w>=10&&ro<10?'<p><small>Não há dinheiro na reserva para reforçar as transferências.</small></p>':''}
+  ${pv65()}
   <div style="margin:14px 0">${G.seen.tb===G.y?'<p><small>Já pediste mais verba à direção esta época.</small></p>':B('bask','Pedir mais verba à direção','full')}</div>`};
-act.bw=v=>{v=+v;if(tbA()<v)return;G.tb=tbA()-v;G.wcap+=v;persist();render(1);toast(`${eur(v)} passados para salários`)};
-act.bt=v=>{v=+v;if(wFree()<v||club().cash-tbA()<v)return;G.wcap-=v;G.tb=tbA()+v;persist();render(1);toast(`${eur(v)} passados para transferências`)};
-act.bask=()=>{if(G.seen.tb===G.y)return;const x=Math.round(Math.min(club().cash-tbA(),Math.max(15,club().cash*.25)));if(x<5){toast('O clube não tem reserva para dar mais');return}G.seen.tb=G.y;if(R()<cl(G.conf/100,.08,.9)){G.tb=tbA()+x;G.conf=cl(G.conf-2,0,100);open(`<h2>Pedido aceite</h2><p>A direção passa ${eur(x)} da reserva para transferências. Em troca, espera resultados.</p>${B('x','Fechar','go full')}`)}else{G.conf=cl(G.conf-3,0,100);open(`<h2>Pedido recusado</h2><p>A direção acha que o orçamento chega. Com melhores resultados, a resposta pode ser outra na próxima época.</p>${B('x','Fechar','go full')}`)}persist();render(1)};
+act.bask=()=>{if(G.seen.tb===G.y)return;const x=Math.round(Math.min(ro65(),Math.max(15,club().cash*.25)));if(x<5){toast('O clube não tem reserva para dar mais');return}G.seen.tb=G.y;if(R()<cl(G.conf/100,.08,.9)){G.tb=tbA()+x;G.conf=cl(G.conf-2,0,100);open(`<h2>Pedido aceite</h2><p>A direção passa ${eur(x)} da reserva para transferências. Em troca, espera resultados.</p>${B('x','Fechar','go full')}`)}else{G.conf=cl(G.conf-3,0,100);open(`<h2>Pedido recusado</h2><p>A direção acha que o orçamento chega. Com melhores resultados, a resposta pode ser outra na próxima época.</p>${B('x','Fechar','go full')}`)}persist();render(1)};
 const bilH=()=>{const h=G.bh||[],f=myFix(),nx=f&&f[0]===G.me&&CAL[G.s]!=='S'?f[1]:null,k=nx?CAL[G.s]:'L',op=nx||[...CLUBS].filter(c=>c!==G.me).sort((a,b)=>T[a].str-T[b].str)[3],g=gate(op,k,tp(),nx?undefined:null),nf=v=>v.toLocaleString('pt-PT'),pc=Math.round(g.at/capN()*100);
   return`<div class="big"><div><small>Receita dos jogos esta época</small><b>${eur(sum(h,x=>x.e))}</b></div><div><small>Média de público</small><b>${h.length?nf(Math.round(avg(h,x=>x.at))):'-'}</b></div><div><small>Lotação</small><b>${nf(capN())}</b></div></div>
   <h3>Preço do bilhete</h3><div class="seg">${TP.map(v=>`<button data-a="tp:${v}" aria-pressed="${v===tp()}">${v} €</button>`).join('')}</div>
@@ -1980,10 +2000,10 @@ act.dl=k=>{if(k==='eq')G.tac.auto=!G.tac.auto;else{DE()[k]=DE()[k]?0:1;if(k==='t
 act.ff=()=>open(`<h2>Avançar rápido</h2><p>O adjunto dirige os jogos e só vês os resultados. Paro se houver uma decisão tua, um aviso da direção ou o fim da época.</p>${[[1,'Próximo jogo'],[3,'3 jogos'],[5,'5 jogos'],[99,'Até ao fim da época']].map(([n,t])=>B('ffg:'+n,t,'full')).join('<div style="height:8px"></div>')}`);
 act.ffg=n=>{if(pn60())return;const o=[],w0=G.seen.w;let why='';G.inbox.forEach(m=>{if(dc60(m)&&!m.dn)m.sk=1});for(let i=0;i<60&&o.length<+n&&!S.sc;i++){if((CAL[G.s]==='B'||CAL[G.s]==='I')&&G.nt?.fim!==ntK()){const iv=()=>G.inbox.some(m=>m.e==='nt'&&!m.dn&&!m.sk);while(!mDay()&&!iv()){dayTick();G.d++}if(iv()){why='Parei porque tens uma decisão: uma federação quer-te como selecionador.';break}if(ntP()){why=CAL[G.s]==='I'?'Parei porque a seleção joga esta semana.':'Parei porque o torneio de seleções começa hoje.';break}}const M=simStep();if(M)o.push(M);if(S.sc)break;const m=G.inbox.find(m=>dc60(m)&&!m.dn&&(!m.sk||un60().includes(m)));if(m){why=`Parei porque tens uma decisão: ${m.t}.`;break}if(G.seen.w!==w0){why='Parei porque a direção deu um aviso.';break}}
   if(S.sc){close();return render()}if(G.rq?.length){why+=` ${G.rq.length===1?'Chegou um relatório':'Chegaram relatórios'} do olheiro. Está tudo nas mensagens.`;G.rq=[]}S={tab:'ini'};render();const c=o.map(M=>{const s=M.h===G.me?0:1,w=winner(M);return w<0?'E':w===s?'V':'D'});open(`<h2>${o.length} ${o.length===1?'jogo':'jogos'}: ${c.filter(x=>x==='V').length} V, ${c.filter(x=>x==='E').length} E, ${c.filter(x=>x==='D').length} D</h2>${why?`<p class="v2"><b>${why}</b></p>`:''}<table>${o.map((M,i)=>`<tr><td><span class="fm" style="margin:0"><i class="${c[i]}">${c[i]}</i></span></td><td>${T[M.h].name} e ${T[M.a].name}<br><small>${LB[M.comp]}</small></td><td>${M.sc.join('-')}${M.pen?`<br><small>7 m ${M.pen.join('-')}</small>`:''}</td></tr>`).join('')}</table><div class="row" style="margin-top:14px">${pe60().some(m=>!m.rd)?B('pv60','Ver a proposta','go'):B('x','Fechar')}${B('ff','Continuar a avançar',pe60().some(m=>!m.rd)?'':'go')}</div>`)};
-const sov=p=>[ov(p)+((p.k%13)-6)*.8,ov(p)+((p.k%5)-2)*.7,ov(p)][kl(p)],eVal=p=>Math.round(val(p)*[.7+(p.k%7)/10,.92+(p.k%5)*.04,1][kl(p)]);
+const sov=p=>[ov(p)+((p.k%13)-6)*.8,ov(p)+((p.k%5)-2)*.7,ov(p)][kl(p)],eVal=p=>{const k=kl(p);return Math.round(k===2?val(p):ON?val(p)*[.7+(p.k%7)/10,.92+(p.k%5)*.04][k]:vx65(p,sov(p))*[.92+(p.k%5)*.04,.96+(p.k%5)*.02][k])};
 const lv=p=>{const o=Math.round(sov(p)),k=kl(p);return k===2?`${o+(p.fm||0)}`:`${o-(k?2:6)}-${Math.min(99,o+(k?2:6))}`};
 // quem tem cláusula nunca pede mais do que ela
-const askOf=p=>{const c=rcOf(p),a=Math.round(val(p)*(bestXI(squad(p.c)).includes(p.id)?1.35:1.05)*(1+(p.k%10)/50));return c?Math.min(a,Math.max(1,Math.floor(c*.9))):a};
+const askOf=p=>{const c=rcOf(p),a=Math.round(val(p)*(bestXI(squad(p.c)).includes(p.id)?!ON&&ag(p)>=30?1.15:1.35:1.05)*(1+(p.k%10)/(ON?50:100)));return c?Math.min(a,Math.max(1,Math.floor(c*.9))):a};
 const vst=p=>{const j=Math.max(0,CAL.slice(0,G.s).filter(x=>x==='L'||x==='F').length-p.k%4),o=ov(p)-T[p.c].str,x=cl(.5+o*.05,.12,1),g=p.pos?Math.round(j*[0,4,4.6,4.2,4.6,4,3.8][p.pos]*x*(.75+(p.k%50)/100)):0;return{j,g,s:Math.round(g*(1.45+(p.k%7)/12)),as:Math.round(j*(p.pos===3?3:1)*x),df:Math.round(j*.6*x),fc:p.pos?0:j*40*x|0,sv:p.pos?0:j*40*x*cl(.29+o*.006,.2,.4)|0}};
 function report(p){const n=p.pos?AN:AG,w=WT[p.pos],x=[0,1,2,3,4,5,6,7].filter(i=>w[i]).sort((a,b)=>p.a[b]-p.a[a]),nm=i=>n[i].toLowerCase(),mine=squad(G.me).filter(q=>q.pos===p.pos).sort((a,b)=>ov(b)-ov(a))[0],d=mine?ov(p)-ov(mine):9;
   return[['Pontos fortes',`${nm(x[0])} e ${nm(x[1])}`],['Ponto fraco',nm(x[x.length-1])],['Comparação',!mine?'não tens ninguém nesta posição':d>3?`muito melhor do que ${mine.n}`:d>0?`um pouco melhor do que ${mine.n}`:d>-5?`ao nível do teu plantel, atrás de ${mine.n}`:`longe do nível de ${mine.n}`],['Margem para crescer',p.pot-ov(p)>8?'muita':p.pot-ov(p)>3?'alguma':'pouca'],...(p.c?[[`${ar('O',p.c)} pede`,'cerca de '+eur(askOf(p))]]:[]),['Salário que quer',`cerca de ${eur(dem(p))} por época`],['Contrato que quer',`${pY(p)} ${pY(p)===1?'ano':'anos'}${wantRc(p)?', com cláusula de rescisão':''}`]]}
@@ -2379,7 +2399,7 @@ function adv(M,me){const X=M.S[me],Y=M.S[1-me],a=X.s,b=Y.s,t=X.tac,d=M.sc[me]-M.
     else if(wg/n>.42&&t.def!=='60')ad(5,'def','60',`Estão a entrar pelas pontas: ${wg} golos. A 6-0 tapa melhor.`)}
   if(!t.mc&&sg>=6&&sg/n>.3&&[2,3,4].includes(st.pos)&&t.def!=='60')ad(7,'mc','a',`${st.n} já leva ${sg} golos. Punha um homem só para ele.`);
   else if(t.mc&&M.t>900&&n>=8&&(pv+wg)/n>.72)ad(5,'mc',0,`Com a marcação individual abrimos espaço: ${pv+wg} dos ${n} golos vieram do pivô e das pontas. Voltava à zona.`);
-  if(d<=-4&&lf<22&&lf>4&&t.def==='60')ad(4,'def','321','Precisamos de roubar bolas para recuperar. A 3-2-1 arrisca mais e pode resultar.');
+  if(d<=-4&&lf<22&&lf>4&&t.def==='60'&&!(n>=6&&(wg/n>.34||pv/n>.28)))ad(4,'def','321','Precisamos de roubar bolas para recuperar. A 3-2-1 arrisca mais e pode resultar.');
   // ataque
   const yd=Y.tac.def,cv=ix=>{const s=sum(ix,i=>a.bs[i]);return s>=4?g(a,ix)/s:null},wk={eq:null,pontas:cv([1,5]),pivo:cv([6]),lat:cv([2,4])}[t.foco],bf={60:'lat',51:'pivo',321:'pivo'}[yd],nm={lat:'laterais',pivo:'pivô',pontas:'pontas'};
   if(M.t>600&&t.foco!==bf&&!(t.foco==='pontas'&&yd==='321'))ad(wk!=null&&wk<.45?5:rec8(M,me)<.4?4:2,'foco',bf,`O ${on} defende em ${DN[yd]}. Procurava mais ${bf==='lat'?'os laterais, para rematar por cima do bloco':'o pivô, que tem espaço nas costas'}.`);
@@ -2402,7 +2422,7 @@ function adv(M,me){const X=M.S[me],Y=M.S[1-me],a=X.s,b=Y.s,t=X.tac,d=M.sc[me]-M.
   const k=X.xi[0],kl=X.pl[k.id],k2=X.bn.find(q=>!q.pos&&!q.inj),fc=kl.fc-(kl.fc0||0),sv=kl.sv-(kl.sv0||0);if(k2&&fc>=11&&sv/fc<.25){const l2=X.pl[k2.id],no=(p,l)=>eff(p,0)+(l.sv-.3*l.fc)/(l.fc+12)*40;
     if(l2.fc?M.t-(X.en?.[0]||0)>900&&no(k2,l2)>no(k,kl)+1.5:eff(k2,0)>eff(k,0)-10)ad(6,'gk',k2.id,l2.fc?`${k.n} também não está a resolver: ${sv} defesas em ${fc}. Voltava a pôr ${k2.n}.`:`${k.n} só defendeu ${sv} de ${fc}. Experimentava ${k2.n}.`)}
   const tr=tired(M,X);swI(M,X).forEach(([i,b,p,w,x])=>{if(tr.length<2||!tr.some(z=>z[2]===p))L.push({w,k:'sw',v:i+'.'+b.id,c:'sw'+p.id,x})});if(tr.length>1)ad(tr[0][2].con<50?6:4,'sub',1,`${tr.map(x=>`${x[2].n} (${Math.round(x[2].con)}%)`).join(', ').replace(/, ([^,]*)$/,' e $1')} ${tr.length>1?'precisam':'precisa'} de descansar. ${tr.length>1?'Entravam':'Entrava'} ${tr.map(x=>x[1].n).join(', ').replace(/, ([^,]*)$/,' e $1')}.`);
-  const sn={};return L.sort((x,y)=>y.w-x.w).filter(x=>x.k==='sw'?(sn.sw=(sn.sw||0)+1)<3:!sn[x.k]&&(sn[x.k]=1))}
+  const sn={},h65=me65(M,me);return L.filter(x=>ok65(M,h65,x)).sort((x,y)=>y.w-x.w).filter(x=>x.k==='sw'?(sn.sw=(sn.sw||0)+1)<3:!sn[x.k]&&(sn[x.k]=1))}
 // que mensagem faz sentido agora
 const talkT=(M,me)=>{const o=1-me,d=M.sc[me]-M.sc[o],lf=fim(M)-M.t;return M.run[o]>=3?'c':M.half===2&&lf<180&&Math.abs(d)<=2?'j':rec8(M,me)<.38?'a':rec8(M,o)>.58?'d':d<0?'m':'a'};
 const talkH=(M,me)=>{const o=1-me,d=M.sc[me]-M.sc[o],A=M.S[me].s;return d>2?'e':d<-3?'x':A.to>=7&&A.to>M.S[o].s.to+1||M.sc[me]/Math.max(1,A.sh)<.48?'k':d<0?'x':'c'};
@@ -2412,7 +2432,7 @@ const statH=M=>{const A=M.S[0].s,D=M.S[1].s,pc=(a,b)=>b?Math.round(a/b*100):0;re
 act.live=()=>{close();guia('jog');guia('dir');const f=myFix(),k=CAL[G.s];LV=live(mkM(...f,k,koK(k)))};
 function live(M){
   const me=M.h===G.me?0:1,L={M,sp:1,pa:false,tb:'re',nt:0,sn:{}},g70=M.S[me].tac.g7,mc0=M.S[me].tac.mc||0;let raf=0,last=0,an=null,t=0,sc=[0,0],clk=0,wait=0;
-  $('top').hidden=$('nav').hidden=true;main.innerHTML=`<div id="live"><div class="sb" style="--h:${T[M.h].c1};--a:${T[M.a].c1}"><span>${kit(M.h)}${T[M.h].sg||T[M.h].id}</span><div id="lsc">0-0<small>00:00</small></div><span>${T[M.a].sg||T[M.a].id}${kit(M.a)}</span></div><canvas id="lc" aria-label="Campo em direto"></canvas>${somB()}<div id="lt" role="status">O jogo vai começar.</div><div id="ltp" hidden></div><div id="lrc"><div id="lb"></div><div id="lbt"></div><div id="ls"></div></div></div>`;main.scrollTop=0;
+  $('top').hidden=$('nav').hidden=true;main.innerHTML=`<div id="live"><div class="sb" style="--h:${T[M.h].c1};--a:${T[M.a].c1}"><span>${kit(M.h)}${sg65(M.h)}</span><div id="lsc">0-0<small>00:00</small></div><span>${sg65(M.a)}${kit(M.a)}</span></div><canvas id="lc" aria-label="Campo em direto"></canvas>${somB()}<div id="lt" role="status">O jogo vai começar.</div><div id="ltp" hidden></div><div id="lrc"><div id="lb"></div><div id="lbt"></div><div id="ls"></div></div></div>`;main.scrollTop=0;
   const cv=$('lc'),g=cv.getContext('2d');let W=0,H=0,u=1,ox=0,oy=0;
   const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;g.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;u=Math.min(W/42.5,H/21.6);ox=(W-40*u)/2;oy=(H-20*u)/2;tpP()};
   const tpP=()=>{const e=$('ltp'),z=$('lt');if(!e)return;e.style.cssText=`left:${z.offsetLeft}px;width:${z.offsetWidth}px;`+(L.tb==='eq'&&deit()?`top:${z.offsetTop}px`:`bottom:${$('live').clientHeight-z.offsetTop-z.offsetHeight}px`);e.style.minHeight=z.offsetHeight+'px'};
@@ -2443,7 +2463,7 @@ function live(M){
     <div class="bkf">${k==='t'?B('lcx','Afinal não'):''}${B(k==='a'?'lcx':k==='h'?'lhg':'ltg',k==='h'?M.half===3?'Começar o prolongamento':'Começar a segunda parte':'Voltar ao jogo','go')}</div>`);if(kp)box.scrollTop=y};
   L.bk=()=>{if(L.brk&&!dlg.hidden)bkH(1)};L.ctl=()=>ctl();act.lbk=()=>bkH();
   act.ltp=k=>{L.tk=k;bkH(1)};act.lcx=()=>{L.brk=null;close();L.pa=false;ctl();L.side()};act.ltg=()=>act.ltk(L.tk);act.lhg=()=>act.lht(L.tk);
-  act.ltx=()=>{if(L.tip)L.sn[L.tip.c||L.tip.k+L.tip.v]=M.t+600;tpS(null)};act.ltd=()=>{const x=L.tip;tpS(null);if(!x)return;if(!tpO(x))return toast('Já não faz sentido');adD(x);ctl();L.side();toast(x.k==='gk'?`${M.S[me].xi[0].n} já está na baliza`:'Feito')};
+  act.ltx=()=>{if(L.tip)L.sn[L.tip.c||L.tip.k]=M.t+600;tpS(null)};act.ltd=()=>{const x=L.tip;tpS(null);if(!x)return;if(!tpO(x))return toast('Já não faz sentido');adD(x);ctl();L.side();toast(x.k==='gk'?`${M.S[me].xi[0].n} já está na baliza`:'Feito')};
   const adE=(b,p)=>M.ev.push({t:M.t,s:me,k:'i',x:`Troca: entra ${nmP(b)}, sai ${p.n}.`});
   act.lap=i=>{adD(L.al[+i]);ctl();L.side();bkH(1)};
   const adD=x=>{const X=M.S[me];x.dn=1;if(!tpO(x))return;if(x.k==='sw'){const[i,d]=x.v.split('.'),b=X.bn.find(p=>p.id==d),p=X.xi[+i];(X.hold??={})[+i]=M.t+480;swap(X,+i,b);adE(b,p)}else if(x.k==='gk'){const b=X.bn.find(p=>p.id==x.v),p=X.xi[0];if(b){(X.hold??={})[0]=M.t+900;swap(X,0,b);M.ev.push({t:M.t,s:me,k:'i',x:`Troca na baliza: entra ${nmP(b)}, sai ${p.n}.`})}}else if(x.k==='sub')tired(M,X).forEach(([i,b,p])=>{(X.hold??={})[i]=M.t+480;swap(X,i,b);adE(b,p)});else{X.tac[x.k]=x.v;if(x.k==='g7'){X.m7=1;X.a7=0}}};
@@ -2491,7 +2511,7 @@ function live(M){
     if(an.t>=.93&&!an.sh){an.sh=1;sc=[...an.e.sc];clk=an.e.t;$('lt').innerHTML=an.e.x;score();VIVA.relato();if(an.e.k==='g'||an.e.k==='eg')VIVA.marca();rea(an.e);if((L.sp<7||an.e.dc)&&(an.e.k==='g'&&an.e.s===me||an.e.k==='eg'&&an.e.s!==me))golo(an.e.q||an.e.p,sc)}
     if(an.t>=1){const e=an.e;an=null;if(L.sp<7)wait=e.k==='g'?.7:.35;if(L.tb!=='ta'){L.side();VIVA.linha()}tipT()}else score()}
   // de vez em quando o adjunto chama a atenção para uma coisa nova
-  const tipT=()=>{if(M.rp)return;if(L.tip&&!tpO(L.tip))tpS(null);if(L.tip||++L.nt<(L.sp===7?14:4)||M.t<240||M.done)return;const x=adv(M,me).find(x=>x.w>=3&&!((L.sn[x.c||x.k+x.v]??-1e4)>M.t-600));if(!x)return;L.nt=0;L.sn[x.c||x.k+x.v]=M.t;tpS(x)};
+  const tipT=()=>{if(M.rp)return;me65(M,me);if(L.tip&&!tpO(L.tip))tpS(null);if(L.tip||++L.nt<(L.sp===7?14:4)||M.t<240||M.t-(L.ut??-1e4)<300||M.done)return;const x=adv(M,me).find(x=>x.w>=3&&!((L.sn[x.c||x.k]??-1e4)>M.t-900));if(!x)return;L.nt=0;L.ut=L.sn[x.c||x.k]=M.t;tpS(x)};
   const bnk=s=>[(s===0)===(M.sd!==2)?16.5:23.5,20.4];
   const go=(p,[x,y],dt,v)=>{const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);if(d>.02){const m=Math.min(d,v*dt*(d>8?2.2:1));p.x+=dx/d*m;p.y+=dy/d*m}};
   function draw(){
